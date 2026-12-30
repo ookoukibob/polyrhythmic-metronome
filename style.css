@@ -2195,3 +2195,32 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 @media (orientation: landscape) and (max-height: 520px) {
   .transport-controls-bar { top: 0; }
 }
+
+
+/* Wordmark: compact typographic hierarchy instead of a generic app title. */
+.brand-titles h1 {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .075em;
+  line-height: 1;
+}
+.brand-title-main { color: #18181b; }
+.brand-title-divider {
+  color: #a1a1aa;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.brand-title-kind {
+  color: #71717a;
+  font-size: 10px;
+  font-weight: 550;
+  letter-spacing: .12em;
+}
+@media (max-width: 640px) {
+  .brand-titles h1 { font-size: 11px; gap: 5px; }
+  .brand-title-kind { font-size: 9px; }
+}
