@@ -1565,15 +1565,12 @@ class MetronomeApp {
   updateTransportUI() {
     if (this.state.isPlaying) {
       this.dom.playBtn.classList.add('active');
-      this.dom.playIcon.textContent = '⏸';
       this.dom.pauseBtn.classList.remove('active');
     } else if (this.state.isPaused) {
       this.dom.playBtn.classList.remove('active');
-      this.dom.playIcon.textContent = '▶';
       this.dom.pauseBtn.classList.add('active');
     } else {
       this.dom.playBtn.classList.remove('active');
-      this.dom.playIcon.textContent = '▶';
       this.dom.pauseBtn.classList.remove('active');
     }
   }
