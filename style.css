@@ -2306,3 +2306,123 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .header-actions { gap: 4px; }
   .header-actions .btn { padding-left: 7px; padding-right: 7px; font-size: 11px; }
 }
+
+
+/* Preset creation: keep the action visible, reveal the name field on demand. */
+.presets-header {
+  align-items: center;
+}
+.preset-add-btn {
+  min-height: 36px;
+  padding: 7px 12px;
+}
+.preset-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: min(100%, 520px);
+  padding: 12px;
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
+  border-radius: 7px;
+}
+.preset-editor[hidden] { display: none !important; }
+.preset-name-label {
+  color: #52525b;
+  font-size: 11px;
+  font-weight: 650;
+}
+.preset-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.preset-name-input {
+  flex: 1 1 180px;
+  min-width: 0;
+  width: auto;
+}
+.preset-editor-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+.preset-editor-actions .btn {
+  min-height: 36px;
+  white-space: nowrap;
+}
+.preset-empty-state {
+  color: #71717a;
+  font-size: 12px;
+}
+@media (max-width: 640px) {
+  .preset-editor { width: 100%; }
+  .preset-input-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .preset-editor-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .preset-editor-actions .btn { justify-content: center; }
+}
+@media (max-width: 400px) {
+  .preset-add-btn { min-height: 34px; padding: 6px 9px; font-size: 12px; }
+}
+
+/* Final wordmark: one composed word, with a five-pulse rhythmic signature. */
+.brand {
+  gap: 8px;
+  min-width: 0;
+}
+.brand-mark {
+  display: block;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+}
+.brand-mark-beats {
+  fill: none;
+  stroke: #27272a;
+  stroke-width: 2.4;
+  stroke-linecap: square;
+}
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+.brand-titles .brand-wordmark {
+  margin: 0;
+  color: #18181b;
+  font-size: 14.5px;
+  font-weight: 820;
+  letter-spacing: .015em;
+  line-height: 1;
+  white-space: nowrap;
+  font-kerning: normal;
+}
+.brand-title-meta {
+  color: #71717a;
+  font-size: 7.5px;
+  font-weight: 650;
+  letter-spacing: .28em;
+  line-height: 1;
+}
+@media (max-width: 640px) {
+  .brand { gap: 7px; }
+  .brand-mark { width: 23px; height: 23px; flex-basis: 23px; }
+  .brand-titles .brand-wordmark { font-size: 13px; letter-spacing: .005em; }
+  .brand-title-meta { font-size: 7px; letter-spacing: .24em; }
+}
+@media (max-width: 400px) {
+  .brand { gap: 6px; }
+  .brand-mark { width: 21px; height: 21px; flex-basis: 21px; }
+  .brand-titles .brand-wordmark { font-size: 11.5px; letter-spacing: 0; }
+  .header-actions { gap: 4px; }
+}
