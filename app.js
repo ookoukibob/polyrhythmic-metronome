@@ -1700,7 +1700,7 @@ class MetronomeApp {
                 <option value="wood" ${layer.sound === 'wood' ? 'selected' : ''}>Wood Block</option>
                 <option value="electronic" ${layer.sound === 'electronic' ? 'selected' : ''}>Electronic</option>
                 <option value="soft" ${layer.sound === 'soft' ? 'selected' : ''}>Soft Click</option>
-                <option value="cowbell" ${layer.sound === 'cowbell' ? 'selected' : ''}>Cowbell 🐄</option>
+                <option value="cowbell" ${layer.sound === 'cowbell' ? 'selected' : ''}>Cowbell</option>
               </select>
             </div>
 
