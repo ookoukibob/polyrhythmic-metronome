@@ -2121,3 +2121,77 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .legend-dot.normal { background: #d4d4d8; }
 .legend-dot.mute { background: #fff; border: 1px solid #d4d4d8; }
 .layer-tag { background: #f4f4f5; color: #52525b; border: 1px solid #e4e4e7; }
+
+
+/* Transport controls: stable touch targets and purpose-drawn icons. */
+.transport-controls-bar {
+  position: sticky;
+  flex: 0 0 auto;
+  min-height: 66px;
+  align-items: center;
+}
+.transport-controls {
+  flex: 0 0 auto;
+  align-items: center;
+}
+.transport-btn {
+  display: inline-flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+  line-height: 1;
+  border-radius: 7px;
+  transform: none !important;
+}
+.transport-icon {
+  display: block;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+}
+.transport-btn.play-btn { background: #27272a; border-color: #27272a; color: #fff; }
+.transport-btn.play-btn:hover { background: #18181b; border-color: #18181b; }
+.transport-btn.pause-btn.active { background: #e4e4e7; border-color: #a1a1aa; color: #18181b; }
+.transport-btn:active { transform: none !important; }
+
+@media (max-width: 640px) {
+  /* Let the page header scroll away; pin only the transport row. */
+  .app-header { position: static; }
+  .transport-controls-bar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    display: block;
+    min-height: 66px;
+    height: 66px;
+    flex: 0 0 66px;
+    padding: 10px 12px;
+    align-items: center;
+  }
+  .transport-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    height: 46px;
+    align-items: center;
+  }
+  .transport-btn {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    min-height: 44px;
+    flex: 0 0 auto;
+    border-radius: 7px;
+  }
+  .transport-icon { width: 20px; height: 20px; flex-basis: 20px; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .transport-controls-bar { top: 0; }
+}
