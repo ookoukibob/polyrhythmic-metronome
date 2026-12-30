@@ -889,130 +889,67 @@ class MetronomeApp {
       toast: document.getElementById('toast'),
     };
 
-    // Factory presets definitions
+    // Factory presets: documented meters with recognisable musical references.
     this.factoryPresetsData = [
       {
-        name: '59/16 — 3+3+2+5+7... (核心用例)',
-        bpm: 140,
-        layers: [
-          {
-            name: 'Main Meter (59/16)',
-            numerator: 59,
-            denominator: 16,
-            groups: [3, 3, 2, 5, 7, 4, 6, 5, 2, 3, 4, 5, 3, 3, 4],
-            sound: 'classic',
-            volume: 0.85,
-            accentVolume: 1.4,
-          }
-        ]
-      },
-      {
-        name: '59 : 7 : 11 复合复节奏 (Polyrhythm)',
-        bpm: 130,
-        layers: [
-          {
-            name: 'Layer A (59/16)',
-            numerator: 59,
-            denominator: 16,
-            groups: [3, 3, 2, 5, 7, 4, 6, 5, 2, 3, 4, 5, 3, 3, 4],
-            sound: 'classic',
-            volume: 0.8,
-            accentVolume: 1.3,
-          },
-          {
-            name: 'Layer B (7/16)',
-            numerator: 7,
-            denominator: 16,
-            groups: [3, 2, 2],
-            sound: 'electronic',
-            volume: 0.7,
-            accentVolume: 1.3,
-          },
-          {
-            name: 'Layer C (11/16)',
-            numerator: 11,
-            denominator: 16,
-            groups: [3, 3, 3, 2],
-            sound: 'wood',
-            volume: 0.75,
-            accentVolume: 1.3,
-          }
-        ]
-      },
-      {
-        name: '73/32 实验微节奏',
-        bpm: 110,
-        layers: [
-          {
-            name: '73/32 Layer',
-            numerator: 73,
-            denominator: 32,
-            groups: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4],
-            sound: 'electronic',
-            volume: 0.85,
-            accentVolume: 1.3,
-          }
-        ]
-      },
-      {
-        name: '23/7 罕见分数拍 (Rare Fraction)',
+        name: '5/4 · Take Five (3+2)',
         bpm: 120,
-        layers: [
-          {
-            name: '23/7 Odd Layer',
-            numerator: 23,
-            denominator: 7,
-            groups: [3, 3, 3, 3, 3, 3, 3, 2],
-            sound: 'cowbell',
-            volume: 0.8,
-            accentVolume: 1.4,
-          }
-        ]
+        layers: [{
+          name: 'Take Five — 5/4',
+          numerator: 5, denominator: 4,
+          groups: [3, 2],
+          sound: 'classic', volume: 0.85, accentVolume: 1.4,
+        }]
       },
       {
-        name: '17/16 巴尔干节奏 (3+3+3+2+3+3)',
+        name: '5/8 · Paidushko (2+3)',
+        bpm: 150,
+        layers: [{
+          name: 'Paidushko — 5/8',
+          numerator: 5, denominator: 8,
+          groups: [2, 3],
+          sound: 'wood', volume: 0.85, accentVolume: 1.4,
+        }]
+      },
+      {
+        name: '7/8 · Rachenitsa (2+2+3)',
         bpm: 160,
-        layers: [
-          {
-            name: '17/16 Balkan',
-            numerator: 17,
-            denominator: 16,
-            groups: [3, 3, 3, 2, 3, 3],
-            sound: 'wood',
-            volume: 0.9,
-            accentVolume: 1.4,
-          }
-        ]
+        layers: [{
+          name: 'Rachenitsa — 7/8',
+          numerator: 7, denominator: 8,
+          groups: [2, 2, 3],
+          sound: 'wood', volume: 0.85, accentVolume: 1.4,
+        }]
       },
       {
-        name: '7/8 保加利亚民谣 (2+2+3)',
-        bpm: 180,
-        layers: [
-          {
-            name: '7/8 Ruchenitsa',
-            numerator: 7,
-            denominator: 8,
-            groups: [2, 2, 3],
-            sound: 'classic',
-            volume: 0.85,
-            accentVolume: 1.4,
-          }
-        ]
+        name: '9/8 · Blue Rondo (2+2+2+3)',
+        bpm: 140,
+        layers: [{
+          name: 'Blue Rondo — 9/8',
+          numerator: 9, denominator: 8,
+          groups: [2, 2, 2, 3],
+          sound: 'classic', volume: 0.85, accentVolume: 1.4,
+        }]
       },
       {
-        name: '4/4 标准节拍器',
-        bpm: 120,
-        layers: [
-          {
-            name: 'Standard 4/4',
-            numerator: 4,
-            denominator: 4,
-            groups: [1, 1, 1, 1],
-            sound: 'classic',
-            volume: 0.85,
-            accentVolume: 1.4,
-          }
-        ]
+        name: '11/8 · Gankino horo (2+2+3+2+2)',
+        bpm: 130,
+        layers: [{
+          name: 'Gankino horo — 11/8',
+          numerator: 11, denominator: 8,
+          groups: [2, 2, 3, 2, 2],
+          sound: 'wood', volume: 0.85, accentVolume: 1.4,
+        }]
+      },
+      {
+        name: '7/4 · Money (4+3)',
+        bpm: 110,
+        layers: [{
+          name: 'Money — 7/4',
+          numerator: 7, denominator: 4,
+          groups: [4, 3],
+          sound: 'classic', volume: 0.85, accentVolume: 1.4,
+        }]
       }
     ];
 
