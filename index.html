@@ -13,12 +13,11 @@
   <header class="app-header">
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
-        <path class="brand-mark-upper" d="M4 3v10 M14 3v10 M24 3v10" />
-        <path class="brand-mark-lower" d="M9 17v8 M19 17v8" />
+        <path class="brand-mark-beats" d="M4 16V24 M9 8V24 M14 13V24 M19 4V24 M24 15V24" />
       </svg>
       <div class="brand-titles">
-        <h1><span class="brand-title-main">POLY</span><span class="brand-title-tail">RHYTHMIC</span></h1>
-        <div class="brand-title-meta"><span>METRONOME</span><i aria-hidden="true"></i></div>
+        <h1 class="brand-wordmark">POLYRHYTHMIC</h1>
+        <div class="brand-title-meta"><span>METRONOME</span></div>
       </div>
     </div>
     <div class="header-actions">
@@ -72,9 +71,18 @@
     <section class="presets-section">
       <div class="presets-header">
         <h3>预设</h3>
+        <button id="add-preset-btn" class="btn btn-primary preset-add-btn" type="button"
+          aria-controls="preset-editor" aria-expanded="false">+ 新增预设</button>
+      </div>
+      <div id="preset-editor" class="preset-editor" hidden>
+        <label class="preset-name-label" for="preset-name-input">预设名称</label>
         <div class="preset-input-wrap">
-          <input type="text" id="preset-name-input" class="preset-name-input" placeholder="预设名称">
-          <button id="save-preset-btn" class="btn btn-primary btn-sm">保存预设</button>
+          <input type="text" id="preset-name-input" class="preset-name-input"
+            maxlength="200" placeholder="例如：5/4 · Take Five" autocomplete="off">
+          <div class="preset-editor-actions">
+            <button id="save-preset-btn" class="btn btn-primary" type="button">保存当前配置</button>
+            <button id="cancel-preset-btn" class="btn" type="button">取消</button>
+          </div>
         </div>
       </div>
       <div id="factory-presets" class="presets-chips"></div>
