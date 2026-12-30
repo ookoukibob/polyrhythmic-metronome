@@ -2224,3 +2224,85 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .brand-titles h1 { font-size: 11px; gap: 5px; }
   .brand-title-kind { font-size: 9px; }
 }
+
+
+/* Wordmark: a compact 3-against-2 signature with a split typographic name. */
+.brand {
+  gap: 9px;
+  min-width: 0;
+}
+.brand-mark {
+  display: block;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  overflow: visible;
+}
+.brand-mark path {
+  fill: none;
+  stroke-linecap: square;
+  stroke-width: 2.2;
+}
+.brand-mark-upper { stroke: #18181b; }
+.brand-mark-lower { stroke: #a1a1aa; }
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+.brand-titles h1 {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  white-space: nowrap;
+  color: #18181b;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -.065em;
+  font-kerning: normal;
+}
+.brand-title-main {
+  color: #18181b;
+  font-weight: 850;
+}
+.brand-title-tail {
+  color: #52525b;
+  font-weight: 520;
+  letter-spacing: -.075em;
+}
+.brand-title-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #71717a;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: .24em;
+  line-height: 1;
+}
+.brand-title-meta i {
+  display: block;
+  width: 15px;
+  height: 1px;
+  background: #d4d4d8;
+}
+@media (max-width: 640px) {
+  .brand { gap: 7px; }
+  .brand-mark { width: 23px; height: 23px; flex-basis: 23px; }
+  .brand-titles h1 { font-size: 14px; gap: 3px; }
+  .brand-title-meta { font-size: 7px; gap: 5px; letter-spacing: .2em; }
+  .brand-title-meta i { width: 10px; }
+}
+@media (max-width: 400px) {
+  .app-header { padding-left: 10px; padding-right: 10px; }
+  .brand { gap: 6px; }
+  .brand-mark { width: 21px; height: 21px; flex-basis: 21px; }
+  .brand-titles h1 { font-size: 13px; gap: 2px; }
+  .brand-title-meta { font-size: 6.5px; }
+  .header-actions { gap: 4px; }
+  .header-actions .btn { padding-left: 7px; padding-right: 7px; font-size: 11px; }
+}
