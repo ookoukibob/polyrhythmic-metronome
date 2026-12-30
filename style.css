@@ -2398,6 +2398,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   min-width: 0;
 }
 .brand-titles .brand-wordmark {
+  display: block;
   margin: 0;
   color: #18181b;
   font-size: 14.5px;
