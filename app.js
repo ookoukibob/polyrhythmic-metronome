@@ -885,134 +885,74 @@ class MetronomeApp {
       factoryPresets: document.getElementById('factory-presets'),
       userPresets: document.getElementById('user-presets'),
       presetNameInput: document.getElementById('preset-name-input'),
+      addPresetBtn: document.getElementById('add-preset-btn'),
+      presetEditor: document.getElementById('preset-editor'),
+      cancelPresetBtn: document.getElementById('cancel-preset-btn'),
       savePresetBtn: document.getElementById('save-preset-btn'),
       toast: document.getElementById('toast'),
     };
 
-    // Factory presets definitions
+    // Factory presets: documented meters with recognisable musical references.
     this.factoryPresetsData = [
       {
-        name: '59/16 — 3+3+2+5+7... (核心用例)',
-        bpm: 140,
-        layers: [
-          {
-            name: 'Main Meter (59/16)',
-            numerator: 59,
-            denominator: 16,
-            groups: [3, 3, 2, 5, 7, 4, 6, 5, 2, 3, 4, 5, 3, 3, 4],
-            sound: 'classic',
-            volume: 0.85,
-            accentVolume: 1.4,
-          }
-        ]
-      },
-      {
-        name: '59 : 7 : 11 复合复节奏 (Polyrhythm)',
-        bpm: 130,
-        layers: [
-          {
-            name: 'Layer A (59/16)',
-            numerator: 59,
-            denominator: 16,
-            groups: [3, 3, 2, 5, 7, 4, 6, 5, 2, 3, 4, 5, 3, 3, 4],
-            sound: 'classic',
-            volume: 0.8,
-            accentVolume: 1.3,
-          },
-          {
-            name: 'Layer B (7/16)',
-            numerator: 7,
-            denominator: 16,
-            groups: [3, 2, 2],
-            sound: 'electronic',
-            volume: 0.7,
-            accentVolume: 1.3,
-          },
-          {
-            name: 'Layer C (11/16)',
-            numerator: 11,
-            denominator: 16,
-            groups: [3, 3, 3, 2],
-            sound: 'wood',
-            volume: 0.75,
-            accentVolume: 1.3,
-          }
-        ]
-      },
-      {
-        name: '73/32 实验微节奏',
-        bpm: 110,
-        layers: [
-          {
-            name: '73/32 Layer',
-            numerator: 73,
-            denominator: 32,
-            groups: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4],
-            sound: 'electronic',
-            volume: 0.85,
-            accentVolume: 1.3,
-          }
-        ]
-      },
-      {
-        name: '23/7 罕见分数拍 (Rare Fraction)',
+        name: '5/4 · Take Five (3+2)',
         bpm: 120,
-        layers: [
-          {
-            name: '23/7 Odd Layer',
-            numerator: 23,
-            denominator: 7,
-            groups: [3, 3, 3, 3, 3, 3, 3, 2],
-            sound: 'cowbell',
-            volume: 0.8,
-            accentVolume: 1.4,
-          }
-        ]
+        layers: [{
+          name: 'Take Five — 5/4',
+          numerator: 5, denominator: 4,
+          groups: [3, 2],
+          sound: 'classic', volume: 0.85, accentVolume: 1.4,
+        }]
       },
       {
-        name: '17/16 巴尔干节奏 (3+3+3+2+3+3)',
+        name: '5/8 · Paidushko (2+3)',
+        bpm: 150,
+        layers: [{
+          name: 'Paidushko — 5/8',
+          numerator: 5, denominator: 8,
+          groups: [2, 3],
+          sound: 'wood', volume: 0.85, accentVolume: 1.4,
+        }]
+      },
+      {
+        name: '7/8 · Rachenitsa (2+2+3)',
         bpm: 160,
-        layers: [
-          {
-            name: '17/16 Balkan',
-            numerator: 17,
-            denominator: 16,
-            groups: [3, 3, 3, 2, 3, 3],
-            sound: 'wood',
-            volume: 0.9,
-            accentVolume: 1.4,
-          }
-        ]
+        layers: [{
+          name: 'Rachenitsa — 7/8',
+          numerator: 7, denominator: 8,
+          groups: [2, 2, 3],
+          sound: 'wood', volume: 0.85, accentVolume: 1.4,
+        }]
       },
       {
-        name: '7/8 保加利亚民谣 (2+2+3)',
-        bpm: 180,
-        layers: [
-          {
-            name: '7/8 Ruchenitsa',
-            numerator: 7,
-            denominator: 8,
-            groups: [2, 2, 3],
-            sound: 'classic',
-            volume: 0.85,
-            accentVolume: 1.4,
-          }
-        ]
+        name: '9/8 · Blue Rondo (2+2+2+3)',
+        bpm: 140,
+        layers: [{
+          name: 'Blue Rondo — 9/8',
+          numerator: 9, denominator: 8,
+          groups: [2, 2, 2, 3],
+          sound: 'classic', volume: 0.85, accentVolume: 1.4,
+        }]
       },
       {
-        name: '4/4 标准节拍器',
-        bpm: 120,
-        layers: [
-          {
-            name: 'Standard 4/4',
-            numerator: 4,
-            denominator: 4,
-            groups: [1, 1, 1, 1],
-            sound: 'classic',
-            volume: 0.85,
-            accentVolume: 1.4,
-          }
-        ]
+        name: '11/8 · Gankino horo (2+2+3+2+2)',
+        bpm: 130,
+        layers: [{
+          name: 'Gankino horo — 11/8',
+          numerator: 11, denominator: 8,
+          groups: [2, 2, 3, 2, 2],
+          sound: 'wood', volume: 0.85, accentVolume: 1.4,
+        }]
+      },
+      {
+        name: '7/4 · Money (4+3)',
+        bpm: 110,
+        layers: [{
+          name: 'Money — 7/4',
+          numerator: 7, denominator: 4,
+          groups: [4, 3],
+          sound: 'classic', volume: 0.85, accentVolume: 1.4,
+        }]
       }
     ];
 
@@ -1057,7 +997,7 @@ class MetronomeApp {
 
     // Check URL state first, otherwise load default
     if (!this.loadStateFromUrl()) {
-      // Default directly to 59/16 signature metronome
+      // Default to the first factory preset
       this.loadPresetData(this.factoryPresetsData[0]);
     }
 
@@ -1516,11 +1456,27 @@ class MetronomeApp {
     // Share URL
     this.dom.shareBtn.addEventListener('click', () => this.shareConfiguration());
 
-    // Save Preset
+    // Create a named snapshot of the current metronome configuration.
+    this.dom.addPresetBtn.addEventListener('click', () => this.openPresetEditor());
+    this.dom.cancelPresetBtn.addEventListener('click', () => this.closePresetEditor());
     this.dom.savePresetBtn.addEventListener('click', () => {
-      const name = this.dom.presetNameInput.value.trim() || `Preset ${new Date().toLocaleTimeString()}`;
-      this.saveUserPreset(name);
-      this.dom.presetNameInput.value = '';
+      const name = this.dom.presetNameInput.value.trim();
+      if (!name) {
+        this.showToast('请先填写预设名称。');
+        this.dom.presetNameInput.focus();
+        return;
+      }
+      if (this.saveUserPreset(name)) {
+        this.closePresetEditor();
+      }
+    });
+    this.dom.presetNameInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        this.dom.savePresetBtn.click();
+      } else if (event.key === 'Escape') {
+        this.closePresetEditor();
+      }
     });
   }
 
@@ -1565,15 +1521,12 @@ class MetronomeApp {
   updateTransportUI() {
     if (this.state.isPlaying) {
       this.dom.playBtn.classList.add('active');
-      this.dom.playIcon.textContent = '⏸';
       this.dom.pauseBtn.classList.remove('active');
     } else if (this.state.isPaused) {
       this.dom.playBtn.classList.remove('active');
-      this.dom.playIcon.textContent = '▶';
       this.dom.pauseBtn.classList.add('active');
     } else {
       this.dom.playBtn.classList.remove('active');
-      this.dom.playIcon.textContent = '▶';
       this.dom.pauseBtn.classList.remove('active');
     }
   }
@@ -1700,7 +1653,7 @@ class MetronomeApp {
                 <option value="wood" ${layer.sound === 'wood' ? 'selected' : ''}>Wood Block</option>
                 <option value="electronic" ${layer.sound === 'electronic' ? 'selected' : ''}>Electronic</option>
                 <option value="soft" ${layer.sound === 'soft' ? 'selected' : ''}>Soft Click</option>
-                <option value="cowbell" ${layer.sound === 'cowbell' ? 'selected' : ''}>Cowbell 🐄</option>
+                <option value="cowbell" ${layer.sound === 'cowbell' ? 'selected' : ''}>Cowbell</option>
               </select>
             </div>
 
@@ -3349,6 +3302,18 @@ class MetronomeApp {
   // Presets & LocalStorage
   // ==========================================================================
 
+  openPresetEditor() {
+    this.dom.presetEditor.hidden = false;
+    this.dom.addPresetBtn.setAttribute('aria-expanded', 'true');
+    this.dom.presetNameInput.focus();
+  }
+
+  closePresetEditor() {
+    this.dom.presetEditor.hidden = true;
+    this.dom.addPresetBtn.setAttribute('aria-expanded', 'false');
+    this.dom.presetNameInput.value = '';
+  }
+
   renderPresets() {
     // 1. Factory Presets
     this.dom.factoryPresets.innerHTML = '';
@@ -3394,8 +3359,10 @@ class MetronomeApp {
   saveUserPresetsToStorage(presets) {
     try {
       localStorage.setItem('polyrhythm_metronome_presets', JSON.stringify(presets));
+      return true;
     } catch (e) {
       console.warn('LocalStorage error:', e);
+      return false;
     }
   }
 
@@ -3404,7 +3371,10 @@ class MetronomeApp {
     this.dom.userPresets.innerHTML = '';
 
     if (presets.length === 0) {
-      this.dom.userPresets.innerHTML = '<span style="font-size: 12px; color: var(--text-muted);">暂无自定义预设，输入名称点击上方“保存当前预设”即可保存。</span>';
+      const empty = document.createElement('span');
+      empty.className = 'preset-empty-state';
+      empty.textContent = '尚无自定义预设。点击“新增预设”保存当前配置。';
+      this.dom.userPresets.appendChild(empty);
       return;
     }
 
@@ -3427,7 +3397,10 @@ class MetronomeApp {
 
       chip.querySelector('.preset-chip-del').addEventListener('click', () => {
         const updated = this.getUserPresets().filter((_, i) => i !== index);
-        this.saveUserPresetsToStorage(updated);
+        if (!this.saveUserPresetsToStorage(updated)) {
+          this.showToast('无法删除预设，请检查本地存储权限。');
+          return;
+        }
         this.renderUserPresets();
         this.showToast(`已删除预设：${presetName}`);
       });
@@ -3466,7 +3439,10 @@ class MetronomeApp {
 
     const presets = this.getUserPresets();
     presets.unshift(newPreset);
-    this.saveUserPresetsToStorage(presets);
+    if (!this.saveUserPresetsToStorage(presets)) {
+      this.showToast('无法保存预设，请检查本地存储空间或权限。');
+      return false;
+    }
     this.renderUserPresets();
     this.showToast(`预设「${newPreset.name}」已保存到本地！`);
     return true;

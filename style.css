@@ -1809,3 +1809,621 @@ img, svg, video, canvas {
     padding-right: calc(12px + env(safe-area-inset-right, 0px));
   }
 }
+
+
+/* ==========================================================================
+   Neutral interface refresh — inspired by Neuropharmacology Sandbox
+   Functional hierarchy through spacing, typography and borders.
+   No gradients, glow, decorative shadows or ornamental color.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --bg-darkest: #f7f7f8;
+  --bg-main: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f7f7f8;
+  --bg-input: #ffffff;
+  --border-subtle: #e5e7eb;
+  --border-active: #a1a1aa;
+
+  --accent-cyan: #374151;
+  --accent-cyan-glow: transparent;
+  --accent-orange: #52525b;
+  --accent-orange-glow: transparent;
+  --accent-emerald: #374151;
+  --accent-emerald-glow: transparent;
+  --accent-purple: #52525b;
+  --accent-yellow: #71717a;
+
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+}
+
+html { background: #f7f7f8; }
+body {
+  background: #f7f7f8;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  min-height: 58px;
+  padding: 10px max(22px, calc((100vw - 1200px) / 2));
+  background: #fff;
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+.brand { gap: 0; }
+.brand-icon { display: none; }
+.brand-titles h1 {
+  color: #18181b;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.brand-titles p, .master-extras, .app-footer { display: none !important; }
+
+.header-actions { gap: 8px; }
+.btn {
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  color: #27272a;
+  box-shadow: none !important;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+.btn:hover {
+  background: #f4f4f5;
+  border-color: #d4d4d8;
+}
+.btn:active { transform: none; }
+.btn-primary, .btn-primary:hover {
+  background: #27272a;
+  border-color: #27272a;
+  color: #fff;
+  box-shadow: none !important;
+}
+.btn-accent, .btn-accent:hover {
+  background: #f4f4f5;
+  border-color: #d4d4d8;
+  color: #27272a;
+  box-shadow: none !important;
+}
+
+.transport-bar {
+  background: #fff;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 12px max(22px, calc((100vw - 1200px) / 2));
+  box-shadow: none;
+}
+.transport-controls-bar { top: 58px; z-index: 90; }
+.transport-controls { gap: 6px; }
+.transport-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  color: #3f3f46;
+  box-shadow: none !important;
+}
+.transport-btn:hover {
+  background: #f4f4f5;
+  border-color: #d4d4d8;
+}
+.transport-btn.play-btn,
+.transport-btn.play-btn.active {
+  background: #27272a;
+  border-color: #27272a;
+  color: #fff;
+  box-shadow: none !important;
+}
+.transport-btn.pause-btn.active {
+  background: #e4e4e7;
+  border-color: #a1a1aa;
+  color: #18181b;
+}
+.transport-btn.stop-btn:hover {
+  color: #18181b;
+  border-color: #a1a1aa;
+}
+
+.bpm-bar { justify-content: flex-start; }
+.bpm-container {
+  gap: 14px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.bpm-label {
+  color: #71717a;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.bpm-input {
+  color: #18181b;
+  font-size: 28px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.step-btn {
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 4px;
+  color: #52525b;
+}
+.step-btn:hover {
+  background: #f4f4f5;
+  border-color: #d4d4d8;
+  color: #18181b;
+}
+.tap-btn {
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  color: #3f3f46;
+  letter-spacing: 0;
+  box-shadow: none !important;
+}
+.tap-btn:hover, .tap-btn.tapped {
+  background: #f4f4f5;
+  border-color: #a1a1aa;
+  color: #18181b;
+  box-shadow: none !important;
+}
+
+.workspace {
+  width: 100%;
+  max-width: 1244px;
+  padding: 24px 22px 40px;
+  gap: 16px;
+}
+.layers-header h2 {
+  color: #18181b;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.layers-list { gap: 12px; }
+.layer-card {
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  box-shadow: none !important;
+}
+.layer-card:hover { border-color: #d4d4d8; }
+.layer-accent-bar { display: none; }
+.layer-main { padding: 16px; }
+.layer-header-bar { border-bottom-color: #e5e7eb; }
+.layer-tag {
+  border-radius: 4px;
+  box-shadow: none !important;
+}
+.layer-name-input {
+  color: #18181b;
+  font-weight: 600;
+}
+.layer-summary { color: #71717a; }
+.meter-config {
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  box-shadow: none !important;
+}
+.meter-config label, .control-label, .grouping-title,
+.grid-legend { color: #52525b; }
+.select-sound, .multiplier-input, .meter-num-input, .meter-den-input,
+.group-tag-val, .preset-name-input {
+  background: #fff;
+  border-color: #e4e4e7;
+  color: #18181b;
+  box-shadow: none !important;
+}
+.grouping-bar {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.grouping-title {
+  color: #27272a;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.group-tag {
+  box-shadow: none !important;
+}
+.grid-container {
+  border-top: 1px solid #e5e7eb;
+}
+.grid-legend { color: #71717a; }
+.presets-section {
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  box-shadow: none !important;
+}
+.presets-header h3 {
+  color: #18181b;
+  font-size: 14px;
+  font-weight: 650;
+}
+.preset-chip-load {
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 5px;
+  color: #3f3f46;
+  box-shadow: none !important;
+}
+.preset-chip-load:hover {
+  background: #f4f4f5;
+  border-color: #d4d4d8;
+}
+.preset-chip-del { box-shadow: none !important; }
+.toast { box-shadow: none !important; }
+
+button { transition: background-color .12s ease, border-color .12s ease, color .12s ease; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #71717a;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .app-header { padding: 10px 12px; gap: 8px; }
+  .brand-titles h1 { font-size: 14px; }
+  .header-actions { gap: 6px; }
+  .header-actions .btn { padding: 8px 10px; font-size: 12px; }
+  .transport-bar { padding: 10px 12px; }
+  .workspace { padding: 14px 10px 28px; }
+  .layer-main { padding: 12px 10px; }
+  .presets-section { padding: 12px; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .app-header { position: static; }
+  .transport-controls-bar { top: 0; }
+}
+
+
+/* Rhythm-state colors stay semantic but use a restrained monochrome scale. */
+.subdiv-cell.accent {
+  background: #e4e4e7;
+  border-color: #a1a1aa;
+}
+.subdiv-cell.accent .cell-icon { color: #18181b; }
+.subdiv-cell.normal {
+  background: #fafafa;
+  border-color: #e4e4e7;
+}
+.subdiv-cell.normal .cell-icon { color: #52525b; }
+.subdiv-cell.mute {
+  background: #fff;
+  border-color: #e5e7eb;
+  opacity: .55;
+}
+.subdiv-cell.mute .cell-icon { color: #a1a1aa; }
+.subdiv-cell.active-playhead {
+  background: #27272a !important;
+  border-color: #27272a !important;
+  box-shadow: none !important;
+  transform: none;
+}
+.subdiv-cell.active-playhead .cell-icon { color: #fff !important; }
+.legend-dot.accent { background: #52525b; }
+.legend-dot.normal { background: #d4d4d8; }
+.legend-dot.mute { background: #fff; border: 1px solid #d4d4d8; }
+.layer-tag { background: #f4f4f5; color: #52525b; border: 1px solid #e4e4e7; }
+
+
+/* Transport controls: stable touch targets and purpose-drawn icons. */
+.transport-controls-bar {
+  position: sticky;
+  flex: 0 0 auto;
+  min-height: 66px;
+  align-items: center;
+}
+.transport-controls {
+  flex: 0 0 auto;
+  align-items: center;
+}
+.transport-btn {
+  display: inline-flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+  line-height: 1;
+  border-radius: 7px;
+  transform: none !important;
+}
+.transport-icon {
+  display: block;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+}
+.transport-btn.play-btn { background: #27272a; border-color: #27272a; color: #fff; }
+.transport-btn.play-btn:hover { background: #18181b; border-color: #18181b; }
+.transport-btn.pause-btn.active { background: #e4e4e7; border-color: #a1a1aa; color: #18181b; }
+.transport-btn:active { transform: none !important; }
+
+@media (max-width: 640px) {
+  /* Let the page header scroll away; pin only the transport row. */
+  .app-header { position: static; }
+  .transport-controls-bar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    display: block;
+    min-height: 66px;
+    height: 66px;
+    flex: 0 0 66px;
+    padding: 10px 12px;
+    align-items: center;
+  }
+  .transport-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    height: 46px;
+    align-items: center;
+  }
+  .transport-btn {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    min-height: 44px;
+    flex: 0 0 auto;
+    border-radius: 7px;
+  }
+  .transport-icon { width: 20px; height: 20px; flex-basis: 20px; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .transport-controls-bar { top: 0; }
+}
+
+
+/* Wordmark: compact typographic hierarchy instead of a generic app title. */
+.brand-titles h1 {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .075em;
+  line-height: 1;
+}
+.brand-title-main { color: #18181b; }
+.brand-title-divider {
+  color: #a1a1aa;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.brand-title-kind {
+  color: #71717a;
+  font-size: 10px;
+  font-weight: 550;
+  letter-spacing: .12em;
+}
+@media (max-width: 640px) {
+  .brand-titles h1 { font-size: 11px; gap: 5px; }
+  .brand-title-kind { font-size: 9px; }
+}
+
+
+/* Wordmark: a compact 3-against-2 signature with a split typographic name. */
+.brand {
+  gap: 9px;
+  min-width: 0;
+}
+.brand-mark {
+  display: block;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  overflow: visible;
+}
+.brand-mark path {
+  fill: none;
+  stroke-linecap: square;
+  stroke-width: 2.2;
+}
+.brand-mark-upper { stroke: #18181b; }
+.brand-mark-lower { stroke: #a1a1aa; }
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+.brand-titles h1 {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  white-space: nowrap;
+  color: #18181b;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -.065em;
+  font-kerning: normal;
+}
+.brand-title-main {
+  color: #18181b;
+  font-weight: 850;
+}
+.brand-title-tail {
+  color: #52525b;
+  font-weight: 520;
+  letter-spacing: -.075em;
+}
+.brand-title-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #71717a;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: .24em;
+  line-height: 1;
+}
+.brand-title-meta i {
+  display: block;
+  width: 15px;
+  height: 1px;
+  background: #d4d4d8;
+}
+@media (max-width: 640px) {
+  .brand { gap: 7px; }
+  .brand-mark { width: 23px; height: 23px; flex-basis: 23px; }
+  .brand-titles h1 { font-size: 14px; gap: 3px; }
+  .brand-title-meta { font-size: 7px; gap: 5px; letter-spacing: .2em; }
+  .brand-title-meta i { width: 10px; }
+}
+@media (max-width: 400px) {
+  .app-header { padding-left: 10px; padding-right: 10px; }
+  .brand { gap: 6px; }
+  .brand-mark { width: 21px; height: 21px; flex-basis: 21px; }
+  .brand-titles h1 { font-size: 13px; gap: 2px; }
+  .brand-title-meta { font-size: 6.5px; }
+  .header-actions { gap: 4px; }
+  .header-actions .btn { padding-left: 7px; padding-right: 7px; font-size: 11px; }
+}
+
+
+/* Preset creation: keep the action visible, reveal the name field on demand. */
+.presets-header {
+  align-items: center;
+}
+.preset-add-btn {
+  min-height: 36px;
+  padding: 7px 12px;
+}
+.preset-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: min(100%, 520px);
+  padding: 12px;
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
+  border-radius: 7px;
+}
+.preset-editor[hidden] { display: none !important; }
+.preset-name-label {
+  color: #52525b;
+  font-size: 11px;
+  font-weight: 650;
+}
+.preset-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.preset-name-input {
+  flex: 1 1 180px;
+  min-width: 0;
+  width: auto;
+}
+.preset-editor-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+.preset-editor-actions .btn {
+  min-height: 36px;
+  white-space: nowrap;
+}
+.preset-empty-state {
+  color: #71717a;
+  font-size: 12px;
+}
+@media (max-width: 640px) {
+  .preset-editor { width: 100%; }
+  .preset-input-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .preset-editor-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .preset-editor-actions .btn { justify-content: center; }
+}
+@media (max-width: 400px) {
+  .preset-add-btn { min-height: 34px; padding: 6px 9px; font-size: 12px; }
+}
+
+/* Final wordmark: one composed word, with a five-pulse rhythmic signature. */
+.brand {
+  gap: 8px;
+  min-width: 0;
+}
+.brand-mark {
+  display: block;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+}
+.brand-mark-beats {
+  fill: none;
+  stroke: #27272a;
+  stroke-width: 2.4;
+  stroke-linecap: square;
+}
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+.brand-titles .brand-wordmark {
+  display: block;
+  margin: 0;
+  color: #18181b;
+  font-size: 14.5px;
+  font-weight: 820;
+  letter-spacing: .015em;
+  line-height: 1;
+  white-space: nowrap;
+  font-kerning: normal;
+}
+.brand-title-meta {
+  color: #71717a;
+  font-size: 7.5px;
+  font-weight: 650;
+  letter-spacing: .28em;
+  line-height: 1;
+}
+@media (max-width: 640px) {
+  .brand { gap: 7px; }
+  .brand-mark { width: 23px; height: 23px; flex-basis: 23px; }
+  .brand-titles .brand-wordmark { font-size: 13px; letter-spacing: .005em; }
+  .brand-title-meta { font-size: 7px; letter-spacing: .24em; }
+}
+@media (max-width: 400px) {
+  .brand { gap: 6px; }
+  .brand-mark { width: 21px; height: 21px; flex-basis: 21px; }
+  .brand-titles .brand-wordmark { font-size: 11.5px; letter-spacing: 0; }
+  .header-actions { gap: 4px; }
+}
