@@ -2091,3 +2091,33 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .app-header { position: static; }
   .transport-controls-bar { top: 0; }
 }
+
+
+/* Rhythm-state colors stay semantic but use a restrained monochrome scale. */
+.subdiv-cell.accent {
+  background: #e4e4e7;
+  border-color: #a1a1aa;
+}
+.subdiv-cell.accent .cell-icon { color: #18181b; }
+.subdiv-cell.normal {
+  background: #fafafa;
+  border-color: #e4e4e7;
+}
+.subdiv-cell.normal .cell-icon { color: #52525b; }
+.subdiv-cell.mute {
+  background: #fff;
+  border-color: #e5e7eb;
+  opacity: .55;
+}
+.subdiv-cell.mute .cell-icon { color: #a1a1aa; }
+.subdiv-cell.active-playhead {
+  background: #27272a !important;
+  border-color: #27272a !important;
+  box-shadow: none !important;
+  transform: none;
+}
+.subdiv-cell.active-playhead .cell-icon { color: #fff !important; }
+.legend-dot.accent { background: #52525b; }
+.legend-dot.normal { background: #d4d4d8; }
+.legend-dot.mute { background: #fff; border: 1px solid #d4d4d8; }
+.layer-tag { background: #f4f4f5; color: #52525b; border: 1px solid #e4e4e7; }
