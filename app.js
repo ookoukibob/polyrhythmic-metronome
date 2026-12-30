@@ -885,6 +885,9 @@ class MetronomeApp {
       factoryPresets: document.getElementById('factory-presets'),
       userPresets: document.getElementById('user-presets'),
       presetNameInput: document.getElementById('preset-name-input'),
+      addPresetBtn: document.getElementById('add-preset-btn'),
+      presetEditor: document.getElementById('preset-editor'),
+      cancelPresetBtn: document.getElementById('cancel-preset-btn'),
       savePresetBtn: document.getElementById('save-preset-btn'),
       toast: document.getElementById('toast'),
     };
@@ -994,7 +997,7 @@ class MetronomeApp {
 
     // Check URL state first, otherwise load default
     if (!this.loadStateFromUrl()) {
-      // Default directly to 59/16 signature metronome
+      // Default to the first factory preset
       this.loadPresetData(this.factoryPresetsData[0]);
     }
 
@@ -1453,11 +1456,27 @@ class MetronomeApp {
     // Share URL
     this.dom.shareBtn.addEventListener('click', () => this.shareConfiguration());
 
-    // Save Preset
+    // Create a named snapshot of the current metronome configuration.
+    this.dom.addPresetBtn.addEventListener('click', () => this.openPresetEditor());
+    this.dom.cancelPresetBtn.addEventListener('click', () => this.closePresetEditor());
     this.dom.savePresetBtn.addEventListener('click', () => {
-      const name = this.dom.presetNameInput.value.trim() || `Preset ${new Date().toLocaleTimeString()}`;
-      this.saveUserPreset(name);
-      this.dom.presetNameInput.value = '';
+      const name = this.dom.presetNameInput.value.trim();
+      if (!name) {
+        this.showToast('请先填写预设名称。');
+        this.dom.presetNameInput.focus();
+        return;
+      }
+      if (this.saveUserPreset(name)) {
+        this.closePresetEditor();
+      }
+    });
+    this.dom.presetNameInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        this.dom.savePresetBtn.click();
+      } else if (event.key === 'Escape') {
+        this.closePresetEditor();
+      }
     });
   }
 
@@ -3283,6 +3302,18 @@ class MetronomeApp {
   // Presets & LocalStorage
   // ==========================================================================
 
+  openPresetEditor() {
+    this.dom.presetEditor.hidden = false;
+    this.dom.addPresetBtn.setAttribute('aria-expanded', 'true');
+    this.dom.presetNameInput.focus();
+  }
+
+  closePresetEditor() {
+    this.dom.presetEditor.hidden = true;
+    this.dom.addPresetBtn.setAttribute('aria-expanded', 'false');
+    this.dom.presetNameInput.value = '';
+  }
+
   renderPresets() {
     // 1. Factory Presets
     this.dom.factoryPresets.innerHTML = '';
@@ -3328,8 +3359,10 @@ class MetronomeApp {
   saveUserPresetsToStorage(presets) {
     try {
       localStorage.setItem('polyrhythm_metronome_presets', JSON.stringify(presets));
+      return true;
     } catch (e) {
       console.warn('LocalStorage error:', e);
+      return false;
     }
   }
 
@@ -3338,7 +3371,10 @@ class MetronomeApp {
     this.dom.userPresets.innerHTML = '';
 
     if (presets.length === 0) {
-      this.dom.userPresets.innerHTML = '<span style="font-size: 12px; color: var(--text-muted);">暂无自定义预设，输入名称点击上方“保存当前预设”即可保存。</span>';
+      const empty = document.createElement('span');
+      empty.className = 'preset-empty-state';
+      empty.textContent = '尚无自定义预设。点击“新增预设”保存当前配置。';
+      this.dom.userPresets.appendChild(empty);
       return;
     }
 
@@ -3361,7 +3397,10 @@ class MetronomeApp {
 
       chip.querySelector('.preset-chip-del').addEventListener('click', () => {
         const updated = this.getUserPresets().filter((_, i) => i !== index);
-        this.saveUserPresetsToStorage(updated);
+        if (!this.saveUserPresetsToStorage(updated)) {
+          this.showToast('无法删除预设，请检查本地存储权限。');
+          return;
+        }
         this.renderUserPresets();
         this.showToast(`已删除预设：${presetName}`);
       });
@@ -3400,7 +3439,10 @@ class MetronomeApp {
 
     const presets = this.getUserPresets();
     presets.unshift(newPreset);
-    this.saveUserPresetsToStorage(presets);
+    if (!this.saveUserPresetsToStorage(presets)) {
+      this.showToast('无法保存预设，请检查本地存储空间或权限。');
+      return false;
+    }
     this.renderUserPresets();
     this.showToast(`预设「${newPreset.name}」已保存到本地！`);
     return true;
